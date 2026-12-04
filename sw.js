@@ -1,7 +1,7 @@
 /* عامل الخدمة لمسبحتي الذكية: يخزّن واجهة التطبيق للعمل دون إنترنت.
    لا يخزّن أي طلب خارجي (مثل خدمة المواقيت)؛ تلك تُدار داخل التطبيق مع تاريخها. */
 'use strict';
-const CACHE = 'masbahati-1.0.0-c888cbe43a';
+const CACHE = 'masbahati-1.0.0-98a6af1cea';
 const ASSETS = ["./", "index.html", "app.js", "app.css", "manifest.webmanifest", "privacy.html", "privacy.css", "fonts/amiri-400.woff2", "fonts/amiri-700.woff2", "fonts/kufi.woff2", "icons/apple-touch-icon.png", "icons/favicon-32.png", "icons/favicon.ico", "icons/icon-192.png", "icons/icon-48.png", "icons/icon-512.png", "icons/icon-96.png", "icons/icon-maskable-192.png", "icons/icon-maskable-512.png"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));

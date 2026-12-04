@@ -439,7 +439,7 @@ const MStore = (() => {
       notify: {
         enabled: false, prayers,
         morning: { on: false, time: '06:30' }, evening: { on: false, time: '16:30' },
-        istighfar: { on: false, every: 120 }
+        istighfar: { on: false, every: 120 }, volume: 'high'
       },
       seenHint: false
     };
@@ -542,6 +542,7 @@ const MStore = (() => {
         dn.prayers[k] = { on: bool(x.on, dn.prayers[k].on), before: pick(x.before, [0, 5, 10, 15, 30], 0), mode: pick(x.mode, ['sound', 'vibrate', 'silent'], 'sound') };
       });
       ['morning', 'evening'].forEach(k => { if (isObj(n[k])) dn[k] = { on: bool(n[k].on, false), time: time(n[k].time, dn[k].time) }; });
+      dn.volume = pick(n.volume, ['low', 'mid', 'high'], 'high');
       if (isObj(n.istighfar)) dn.istighfar = { on: bool(n.istighfar.on, false), every: pick(n.istighfar.every, [60, 120, 180, 240], 120) };
     }
     d.seenHint = bool(raw.seenHint, false);
@@ -1425,6 +1426,22 @@ const MBeads = (() => {
         if (!ensure()) return;
         const t = ac.currentTime + 0.01;
         tone(t, 659.3, 0.08, 1.4); tone(t + 0.12, 987.8, 0.05, 1.6);
+      },
+      /* نغمة تنبيه الصلاة: جرس واضح يتكرر ثلاث مرات، بمستوى يختاره المستخدم */
+      alert(level) {
+        if (!ensure()) return;
+        const vol = level === 'low' ? 0.25 : level === 'mid' ? 0.55 : 0.95;
+        const comp = ac.createDynamicsCompressor(); comp.threshold.value = -10; comp.ratio.value = 6;
+        const out = ac.createGain(); out.gain.value = vol; out.connect(comp).connect(ac.destination);
+        const bell = (t, f, g, dur) => {
+          [[1, 1], [2.01, 0.35], [3.02, 0.15]].forEach(([m, k]) => {
+            const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f * m;
+            const e = ac.createGain(); e.gain.setValueAtTime(0.0001, t); e.gain.exponentialRampToValueAtTime(g * k, t + 0.01); e.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+            o.connect(e).connect(out); o.start(t); o.stop(t + dur + 0.05);
+          });
+        };
+        const t0 = ac.currentTime + 0.02;
+        for (let r = 0; r < 3; r++) { const t = t0 + r * 1.3; bell(t, 659.3, 0.6, 1.2); bell(t + 0.18, 830.6, 0.5, 1.2); bell(t + 0.36, 987.8, 0.55, 1.5); }
       }
     };
   })();
@@ -2172,7 +2189,7 @@ const MBeads = (() => {
       const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration();
       if (reg) await reg.showNotification(e.title, opts); else new Notification(e.title, opts);
     } catch (err) { /* تجاهل */ }
-    if (!document.hidden && e.mode === 'sound') Audio.chime();
+    if (!document.hidden && e.mode === 'sound') Audio.alert(S.notify.volume);
   }
   function renderNotifSettings() {
     const n = S.notify;
@@ -2193,6 +2210,7 @@ const MBeads = (() => {
     });
     $('remMorning').checked = n.morning.on; $('remMorningT').value = n.morning.time;
     $('remEvening').checked = n.evening.on; $('remEveningT').value = n.evening.time;
+    $('notifVol').value = n.volume;
     $('remIstighfar').checked = n.istighfar.on; $('remIstighfarE').value = String(n.istighfar.every);
   }
   function notifChanged() { scheduleSave(); scheduleNotifications(); }
@@ -2222,10 +2240,12 @@ const MBeads = (() => {
     $('remIstighfar').addEventListener('change', e => { S.notify.istighfar.on = e.target.checked; notifChanged(); });
     tm($('remMorningT'), S.notify.morning); tm($('remEveningT'), S.notify.evening);
     $('remIstighfarE').addEventListener('change', e => { const v = +e.target.value; S.notify.istighfar.every = [60, 120, 180, 240].includes(v) ? v : 120; notifChanged(); });
+    $('notifVol').addEventListener('change', e => { S.notify.volume = ['low', 'mid', 'high'].includes(e.target.value) ? e.target.value : 'high'; notifChanged(); Audio.alert(S.notify.volume); });
     $('btnTestNotif').addEventListener('click', async () => {
       const sup = notifSupport();
       if (sup === 'native') { try { AB.testNotification(); } catch (e) { /* تجاهل */ } return; }
-      if (sup === 'none' || Notification.permission !== 'granted') { toast('فعّل التنبيهات أولًا'); return; }
+      Audio.alert(S.notify.volume);
+      if (sup === 'none' || Notification.permission !== 'granted') { toast('هذا صوت التنبيه. فعّل التنبيهات ليظهر الإشعار أيضًا.'); return; }
       showWebNotification({ title: 'مسبحتي — تجربة تنبيه', body: 'هكذا سيظهر تنبيه الصلاة', mode: 'sound', tag: 'test' });
     });
   }
