@@ -1316,6 +1316,7 @@ const MBeads = (() => {
   const SVGNS = 'http://www.w3.org/2000/svg';
   const AB = (typeof window.MasbahatiAndroid === 'object' && window.MasbahatiAndroid) ? window.MasbahatiAndroid : null;
   const IS_ARTIFACT = !!window.__MASBAHATI_ARTIFACT__;
+  const IS_ANDROID_WEB = !AB && /Android/i.test(navigator.userAgent || '');
   const DAY_MS = 86400000;
 
   /* ---------- أدوات DOM آمنة ---------- */
@@ -1844,7 +1845,7 @@ const MBeads = (() => {
     document.querySelectorAll('[data-show]').forEach(i => { i.checked = !!st.show[i.dataset.show]; });
     $('optSound').checked = st.sound; $('optHaptics').checked = st.haptics; $('selMotion').value = st.motion;
     $('hapticNote').textContent = canVibrate ? '' : 'ملاحظة: متصفحك لا يدعم الاهتزاز (مثل Safari على آيفون)، لذا لن يعمل خيار الاهتزاز هنا. يعمل في تطبيقي أندرويد وiOS.';
-    $('btnWallpaper').hidden = !AB;
+    $('btnWallpaper').hidden = !(AB || IS_ANDROID_WEB);
   }
   function settingsChanged(rebuild) {
     applyAppearance(); setLocale(); renderSettings(); renderCounter(false);
@@ -1895,7 +1896,17 @@ const MBeads = (() => {
     $('dhikrTarget').addEventListener('change', e => { cur().target = Math.max(0, Math.min(1e6, parseInt(e.target.value, 10) || 0)); scheduleSave(); renderCounter(false); });
     $('btnPrivacy').addEventListener('click', () => openSheet('dlgPrivacy'));
     $('btnInstall').addEventListener('click', () => openSheet('dlgInstall'));
-    $('btnWallpaper').addEventListener('click', () => { try { AB.openWallpaperPicker(); } catch (e) { toast('تعذّر فتح شاشة الخلفيات'); } });
+    $('btnWallpaper').addEventListener('click', async () => {
+      if (AB) { try { AB.openWallpaperPicker(); } catch (e) { toast('تعذّر فتح شاشة الخلفيات'); } return; }
+      // نسخة الويب لا تستطيع تعيين خلفية حية: نوجّه المستخدم لتطبيق أندرويد
+      const ok = await confirmBox('الخلفية الحية تحتاج تطبيق أندرويد', 'المتصفحات لا تسمح بتعيين خلفية حية. حمّل تطبيق «مسبحتي» لأندرويد وثبّته، ثم اضغط هذا الزر من داخله. عداداتك هنا لا تنتقل تلقائيًا؛ انقلها بالنسخة الاحتياطية.', 'تحميل تطبيق أندرويد');
+      if (ok) location.href = 'download/masbahati.apk';
+    });
+    $('btnInstallNow').addEventListener('click', async () => {
+      if (!deferredPrompt) { toast('اتبع الخطوات المصورة أدناه للتثبيت'); return; }
+      try { deferredPrompt.prompt(); const r = await deferredPrompt.userChoice; if (r && r.outcome === 'accepted') toast('جارٍ تثبيت التطبيق'); } catch (e) { /* تجاهل */ }
+      deferredPrompt = null; renderInstall();
+    });
     $('btnExport').addEventListener('click', exportBackup);
     $('importFile').addEventListener('change', importBackup);
     $('btnWipe').addEventListener('click', wipeAll);
@@ -2310,7 +2321,7 @@ const MBeads = (() => {
     openers.dlgDhikr = renderDhikrList; openers.dlgAdhkar = renderAdhkar; openers.dlgStats = renderStats;
     openers.dlgSettings = () => { renderSettings(); }; openers.dlgInstall = renderInstall;
     openers.dlgPrayer = () => { renderPrayerSettings(); setTimeout(() => { renderPrayer(); prayerTick(); }, 0); };
-    $('btnWallpaper').hidden = !AB;
+    $('btnWallpaper').hidden = !(AB || IS_ANDROID_WEB);
     $('btnUndo').addEventListener('click', undo);
     $('btnReset').addEventListener('click', resetCounter);
     $('btnDhikr').addEventListener('click', () => openSheet('dlgDhikr'));

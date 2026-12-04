@@ -270,3 +270,4 @@ h2[tabindex="-1"]:focus { outline: none; }
 .quick-notif { padding: 6px 14px; border-radius: 16px; background: var(--sheet2); font-weight: 700; }
 .quick-notif span { display: inline-flex; align-items: center; gap: 8px; }
 .quick-notif .ic { color: var(--gold); }
+[hidden] { display: none !important; }
