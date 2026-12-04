@@ -1,0 +1,1 @@
+@font-face{font-family:Kufi;src:url(fonts/kufi.woff2) format('woff2')}body{margin:0;background:#f7f2e8;color:#231c14;font:16px/1.9 Kufi,system-ui,sans-serif}main{max-width:720px;margin:auto;padding:32px max(5vw,16px)}h1{font-size:1.6rem}h3{color:#9a6f24}@media(prefers-color-scheme:dark){body{background:#131917;color:#ede5d5}}

@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.aladhan.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; worker-src 'self'">
+<title>مسبحتي الذكية</title>
+<meta name="description" content="مسبحة إلكترونية واقعية مع الأذكار ومواقيت الصلاة — دون تسجيل دخول ودون تتبع.">
+<meta name="theme-color" content="#0d2a24">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مسبحتي">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preload" href="fonts/amiri-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-beads" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><circle cx="17.3" cy="6.7" r="2"/><circle cx="19.5" cy="12" r="2"/><circle cx="6.7" cy="6.7" r="2"/><circle cx="4.5" cy="12" r="2"/><circle cx="6.7" cy="17.3" r="2"/><circle cx="17.3" cy="17.3" r="2"/><path d="M12 18v4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 2.8c-1.6 1.4-3.6 2-3.6 4.4V9h7.2V7.2c0-2.4-2-3-3.6-4.4Z"/><path d="M4 21V12.5c0-1 .8-1.6 1.6-1.6h12.8c.8 0 1.6.6 1.6 1.6V21"/><path d="M10 21v-4a2 2 0 0 1 4 0v4M2.5 21h19"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.5-2-3.4-2.3.9a7.5 7.5 0 0 0-2.6-1.5L14 2.6h-4l-.5 2.4a7.5 7.5 0 0 0-2.6 1.5l-2.3-.9-2 3.4 2 1.5a7.6 7.6 0 0 0 0 3l-2 1.5 2 3.4 2.3-.9c.8.7 1.6 1.2 2.6 1.5l.5 2.4h4l.5-2.4c1-.3 1.8-.8 2.6-1.5l2.3.9 2-3.4Z"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5Z"/><path d="M12 6.5V20"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.5 3 8 7 9.5 4-1.5 7-5 7-9.5V6Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-install" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+</svg>
+
+<div id="splash" class="splash" aria-hidden="true">
+  <div class="splash-mark"><svg viewBox="0 0 120 120" width="96" height="96"><defs><radialGradient id="sg" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ffe2a8"/><stop offset=".45" stop-color="#d89232"/><stop offset="1" stop-color="#7a3b0c"/></radialGradient></defs><g fill="url(#sg)"><circle cx="60" cy="16" r="8"/><circle cx="80" cy="22" r="8"/><circle cx="94" cy="37" r="8"/><circle cx="99" cy="57" r="8"/><circle cx="94" cy="76" r="8"/><circle cx="40" cy="22" r="8"/><circle cx="26" cy="37" r="8"/><circle cx="21" cy="57" r="8"/><circle cx="26" cy="76" r="8"/><circle cx="80" cy="89" r="7"/><circle cx="40" cy="89" r="7"/><ellipse cx="60" cy="98" rx="6" ry="11"/></g><path d="M54 108h12l6 10H48Z" fill="#8a2433"/></svg></div>
+  <div class="splash-name">مسبحتي الذكية</div>
+  <div class="splash-verse">أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ</div>
+</div>
+
+<main id="app" class="app" data-cpos="top">
+  <div id="bg" class="bg" aria-hidden="true"></div>
+  <canvas id="stage" class="stage" aria-hidden="true"></canvas>
+
+  <header class="top" id="top">
+    <p class="verse" id="verse"><span>أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ</span></p>
+    <button class="dhikr-pill" id="btnDhikr" type="button" aria-haspopup="dialog" aria-controls="dlgDhikr">
+      <span id="dhikrName">سُبْحَانَ اللَّهِ</span><svg class="ic sm"><use href="#i-down"/></svg>
+    </button>
+  </header>
+
+  <section class="counter" id="counter" aria-label="العداد">
+    <button class="round-btn" id="btnUndo" type="button" aria-label="تراجع عن آخر تسبيحة" title="تراجع"><svg class="ic"><use href="#i-undo"/></svg></button>
+    <div class="count-wrap">
+      <output id="count" class="count" aria-live="off">٠</output>
+      <div class="count-meta"><span id="roundInfo"></span><span id="goalInfo"></span></div>
+    </div>
+    <button class="round-btn" id="btnReset" type="button" aria-label="تصفير العداد" title="تصفير"><svg class="ic"><use href="#i-reset"/></svg></button>
+  </section>
+
+  <button class="tap-a11y" id="btnCount" type="button">سبّح — أضف تسبيحة واحدة</button>
+  <div class="sr-only" id="live" aria-live="polite"></div>
+
+  <button class="prayer-chip" id="prayerChip" type="button" aria-controls="dlgPrayer">
+    <span class="pc-name" id="pcName">—</span><span class="pc-time" id="pcTime"></span><span class="pc-left" id="pcLeft"></span>
+  </button>
+
+  <nav class="dock" id="dock" aria-label="القائمة الرئيسية">
+    <button type="button" data-open="dlgDhikr"><svg class="ic"><use href="#i-beads"/></svg><span>الأذكار</span></button>
+    <button type="button" data-open="dlgPrayer"><svg class="ic"><use href="#i-clock"/></svg><span>المواقيت</span></button>
+    <button type="button" data-open="dlgStats"><svg class="ic"><use href="#i-chart"/></svg><span>الإحصاء</span></button>
+    <button type="button" data-open="dlgSettings"><svg class="ic"><use href="#i-gear"/></svg><span>الإعدادات</span></button>
+  </nav>
+</main>
+
+<!-- قائمة الأذكار -->
+<dialog class="sheet" id="dlgDhikr" aria-labelledby="hDhikr">
+  <div class="sheet-head"><h2 id="hDhikr">الأذكار</h2><button class="x" type="button" data-close aria-label="إغلاق"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  <div class="sheet-body">
+    <button class="wide-card" type="button" id="openAdhkar"><svg class="ic"><use href="#i-book"/></svg><span><b>أذكار الصباح والمساء</b><small>من حصن المسلم مع ذكر المصدر</small></span></button>
+    <ul class="dhikr-list" id="dhikrList"></ul>
+    <form class="add-row" id="formAdd" autocomplete="off">
+      <label class="sr-only" for="newDhikr">ذكر مخصص</label>
+      <input id="newDhikr" type="text" maxlength="120" placeholder="أضف ذكرًا مخصصًا…" enterkeyhint="done">
+      <button type="submit" class="btn primary"><svg class="ic sm"><use href="#i-plus"/></svg>إضافة</button>
+    </form>
+    <div class="field-row"><label for="dhikrTarget">العدد المستهدف للذكر الحالي</label>
+      <select id="dhikrTarget"><option value="0">بلا هدف</option><option value="33">٣٣</option><option value="99">٩٩</option><option value="100">١٠٠</option><option value="300">٣٠٠</option><option value="500">٥٠٠</option><option value="1000">١٠٠٠</option></select></div>
+  </div>
+</dialog>
+
+<!-- أذكار الصباح والمساء -->
+<dialog class="sheet tall" id="dlgAdhkar" aria-labelledby="hAdhkar">
+  <div class="sheet-head"><h2 id="hAdhkar">أذكار الصباح والمساء</h2><button class="x" type="button" data-close aria-label="إغلاق"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  <div class="seg" role="tablist" id="adhkarTabs"><button role="tab" type="button" data-t="m" aria-selected="true">الصباح</button><button role="tab" type="button" data-t="e" aria-selected="false">المساء</button></div>
+  <div class="sheet-body" id="adhkarBody"></div>
+</dialog>
+
+<!-- المواقيت -->
+<dialog class="sheet tall" id="dlgPrayer" aria-labelledby="hPrayer">
+  <div class="sheet-head"><h2 id="hPrayer">مواقيت الصلاة</h2><button class="x" type="button" data-close aria-label="إغلاق"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  <div class="sheet-body">
+    <div class="next-card">
+      <div class="nc-label">الصلاة القادمة</div>
+      <div class="nc-name" id="ncName">—</div>
+      <div class="nc-left" id="ncLeft" aria-live="off"></div>
+      <div class="nc-dates"><span id="hijri"></span><span id="greg"></span></div>
+    </div>
+    <ol class="times" id="timesList"></ol>
+    <p class="source" id="timesSource"></p>
+
+    <details class="group" id="locGroup">
+      <summary><svg class="ic sm"><use href="#i-pin"/></svg><span>الموقع: <b id="locName"></b></span></summary>
+      <div class="field-row"><label for="selCountry">الدولة</label><select id="selCountry"></select></div>
+      <div class="field-row"><label for="selRegion">المنطقة</label><select id="selRegion"></select></div>
+      <div class="field-row"><label for="selCity">المدينة</label><select id="selCity"></select></div>
+      <button class="btn" type="button" id="btnGeo"><svg class="ic sm"><use href="#i-pin"/></svg>تحديد موقعي الحالي (اختياري)</button>
+      <p class="note" id="geoNote">لا يُطلب إذن الموقع إلا عند الضغط على الزر، ولا يُرسل إلى أي جهة. عند الجلب من الإنترنت تُرسل إحداثيات مقرّبة (نحو ١٠٠ م) إلى خدمة المواقيت فقط.</p>
+    </details>
+
+    <details class="group">
+      <summary><svg class="ic sm"><use href="#i-gear"/></svg><span>طريقة الحساب والتعديلات</span></summary>
+      <div class="field-row"><label for="selMethod">طريقة الحساب</label><select id="selMethod"></select></div>
+      <div class="field-row"><label for="selAsr">حساب العصر</label><select id="selAsr"><option value="standard">الجمهور (ظل المثل)</option><option value="hanafi">الحنفي (ظل المثلين)</option></select></div>
+      <div class="field-row"><label for="selHighLat">خطوط العرض العليا</label><select id="selHighLat"><option value="angle">طريقة الزاوية</option><option value="middle">منتصف الليل</option><option value="seventh">سُبع الليل</option></select></div>
+      <div class="field-row"><label for="selSource">مصدر المواقيت</label><select id="selSource"><option value="auto">Aladhan عبر HTTPS + حساب محلي احتياطي</option><option value="local">حساب فلكي على الجهاز فقط</option></select></div>
+      <p class="note">تعديل يدوي بالدقائق لكل وقت:</p>
+      <div class="adj-grid" id="adjGrid"></div>
+    </details>
+
+    <details class="group" id="notifGroup">
+      <summary><svg class="ic sm"><use href="#i-bell"/></svg><span>التنبيهات</span></summary>
+      <label class="switch-row"><span>تفعيل التنبيهات</span><input type="checkbox" id="notifOn" role="switch"></label>
+      <p class="note warn" id="notifNote"></p>
+      <div id="notifPrayers"></div>
+      <div class="sub-h">التذكيرات</div>
+      <div class="field-row inline"><label class="switch-row"><span>أذكار الصباح</span><input type="checkbox" id="remMorning" role="switch"></label><input type="time" id="remMorningT" aria-label="وقت تذكير الصباح"></div>
+      <div class="field-row inline"><label class="switch-row"><span>أذكار المساء</span><input type="checkbox" id="remEvening" role="switch"></label><input type="time" id="remEveningT" aria-label="وقت تذكير المساء"></div>
+      <div class="field-row inline"><label class="switch-row"><span>الاستغفار</span><input type="checkbox" id="remIstighfar" role="switch"></label>
+        <select id="remIstighfarE" aria-label="تكرار تذكير الاستغفار"><option value="60">كل ساعة</option><option value="120">كل ساعتين</option><option value="180">كل ٣ ساعات</option><option value="240">كل ٤ ساعات</option></select></div>
+      <button class="btn" type="button" id="btnTestNotif"><svg class="ic sm"><use href="#i-bell"/></svg>تجربة تنبيه</button>
+    </details>
+  </div>
+</dialog>
+
+<!-- الإحصاء -->
+<dialog class="sheet tall" id="dlgStats" aria-labelledby="hStats">
+  <div class="sheet-head"><h2 id="hStats">الإحصاء</h2><button class="x" type="button" data-close aria-label="إغلاق"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  <div class="sheet-body">
+    <label class="switch-row"><span>حفظ الإحصاءات اليومية</span><input type="checkbox" id="statsOn" role="switch"></label>
+    <p class="note">إحصاءات اختيارية لك وحدك، تبقى على جهازك. «وَالذَّاكِرِينَ اللَّهَ كَثِيرًا وَالذَّاكِرَاتِ أَعَدَّ اللَّهُ لَهُم مَّغْفِرَةً وَأَجْرًا عَظِيمًا».</p>
+    <div id="statsBody"></div>
+    <div class="field-row"><label for="dailyGoal">هدف يومي اختياري (لكل الأذكار)</label>
+      <select id="dailyGoal"><option value="0">بلا هدف</option><option value="100">١٠٠</option><option value="300">٣٠٠</option><option value="500">٥٠٠</option><option value="1000">١٠٠٠</option><option value="2000">٢٠٠٠</option></select></div>
+  </div>
+</dialog>
+
+<!-- الإعدادات -->
+<dialog class="sheet tall" id="dlgSettings" aria-labelledby="hSettings">
+  <div class="sheet-head"><h2 id="hSettings">الإعدادات</h2><button class="x" type="button" data-close aria-label="إغلاق"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  <div class="sheet-body">
+    <section class="set">
+      <h3>المسبحة</h3>
+      <div class="seg" id="segBeads" role="radiogroup" aria-label="عدد الحبات"><button type="button" role="radio" data-v="33">٣٣ حبة</button><button type="button" role="radio" data-v="99">٩٩ حبة</button></div>
+      <div class="mat-grid" id="matGrid" role="radiogroup" aria-label="خامة الحبات"></div>
+      <div class="color-row"><label for="beadColor">لون الحبات</label><input type="color" id="beadColor"><button class="btn ghost sm" type="button" id="beadColorReset">اللون الطبيعي</button></div>
+      <div class="field-row"><label for="beadSize">حجم الحبات</label><input type="range" id="beadSize" min="0.75" max="1.25" step="0.05"></div>
+      <div class="color-row"><label for="threadColor">لون الخيط</label><input type="color" id="threadColor"></div>
+      <div class="color-row"><label for="tasselColor">لون الشرابة</label><input type="color" id="tasselColor"></div>
+      <div class="field-row"><label for="selMetal">الحلية المعدنية</label><select id="selMetal"><option value="gold">ذهبية</option><option value="silver">فضية</option></select></div>
+    </section>
+    <section class="set">
+      <h3>الخلفية والمظهر</h3>
+      <div class="seg" id="segTheme" role="radiogroup" aria-label="الوضع"><button type="button" role="radio" data-v="auto">تلقائي</button><button type="button" role="radio" data-v="light">نهاري</button><button type="button" role="radio" data-v="dark">ليلي</button></div>
+      <div class="bg-grid" id="bgGrid" role="radiogroup" aria-label="الخلفية"></div>
+      <div class="color-row"><label for="bgColor">لون مخصص للخلفية</label><input type="color" id="bgColor"></div>
+      <div class="img-row">
+        <label class="btn" for="bgFile">اختيار صورة خلفية</label><input type="file" id="bgFile" accept="image/jpeg,image/png,image/webp" class="sr-only">
+        <button class="btn ghost" type="button" id="bgFileRemove">إزالة الصورة</button>
+      </div>
+      <p class="note">تُصغَّر الصورة وتُحفظ على جهازك فقط، وتُزال بياناتها الوصفية (مثل الموقع).</p>
+    </section>
+    <section class="set">
+      <h3>العداد والواجهة</h3>
+      <div class="field-row"><label for="selCSize">حجم العداد</label><select id="selCSize"><option value="s">صغير</option><option value="m">متوسط</option><option value="l">كبير</option></select></div>
+      <div class="field-row"><label for="selCPos">موضع العداد</label><select id="selCPos"><option value="top">أعلى المسبحة</option><option value="bottom">أسفل المسبحة</option></select></div>
+      <label class="switch-row"><span>الآية الكريمة</span><input type="checkbox" role="switch" data-show="verse"></label>
+      <label class="switch-row"><span>اسم الذكر</span><input type="checkbox" role="switch" data-show="dhikr"></label>
+      <label class="switch-row"><span>العداد</span><input type="checkbox" role="switch" data-show="counter"></label>
+      <label class="switch-row"><span>رقم الدورة والهدف</span><input type="checkbox" role="switch" data-show="round"></label>
+      <label class="switch-row"><span>الصلاة القادمة</span><input type="checkbox" role="switch" data-show="prayer"></label>
+      <label class="switch-row"><span>سهم اتجاه السحب</span><input type="checkbox" role="switch" data-show="hint"></label>
+      <div class="field-row"><label for="selFs">حجم النص</label><select id="selFs"><option value="1">عادي</option><option value="1.12">كبير</option><option value="1.25">أكبر</option></select></div>
+      <div class="field-row"><label for="selDigits">الأرقام</label><select id="selDigits"><option value="arabic">٠١٢٣ (عربية مشرقية)</option><option value="latin">0123 (عربية)</option></select></div>
+    </section>
+    <section class="set">
+      <h3>الصوت والحركة</h3>
+      <label class="switch-row"><span>صوت احتكاك الحبات</span><input type="checkbox" role="switch" id="optSound"></label>
+      <label class="switch-row"><span>اهتزاز خفيف</span><input type="checkbox" role="switch" id="optHaptics"></label>
+      <p class="note" id="hapticNote"></p>
+      <div class="field-row"><label for="selMotion">الحركة</label><select id="selMotion"><option value="auto">حسب إعداد الجهاز</option><option value="full">كاملة</option><option value="reduce">مخفّضة</option></select></div>
+    </section>
+    <section class="set">
+      <h3>التطبيق</h3>
+      <button class="row-btn" type="button" id="btnInstall"><svg class="ic"><use href="#i-install"/></svg><span>تثبيت التطبيق على الشاشة الرئيسية</span></button>
+      <button class="row-btn" type="button" id="btnWallpaper" hidden><svg class="ic"><use href="#i-beads"/></svg><span>تعيين كخلفية حية</span></button>
+      <button class="row-btn" type="button" id="btnExport"><svg class="ic"><use href="#i-down"/></svg><span>حفظ نسخة احتياطية</span></button>
+      <label class="row-btn" for="importFile"><svg class="ic"><use href="#i-reset"/></svg><span>استعادة من نسخة احتياطية</span></label><input type="file" id="importFile" accept="application/json,.json" class="sr-only">
+      <button class="row-btn" type="button" id="btnPrivacy"><svg class="ic"><use href="#i-shield"/></svg><span>سياسة الخصوصية</span></button>
+      <button class="row-btn danger" type="button" id="btnWipe"><svg class="ic"><use href="#i-trash"/></svg><span>حذف جميع بياناتي</span></button>
+      <p class="note ver">مسبحتي الذكية — الإصدار ١٫٠٫٠ · بلا إعلانات ولا تتبع ولا حسابات.</p>
+    </section>
+  </div>
+</dialog>
+
+<!-- التثبيت -->
+<dialog class="sheet tall" id="dlgInstall" aria-labelledby="hInstall">
+  <div class="sheet-head"><h2 id="hInstall">تثبيت التطبيق</h2><button class="x" type="button" data-close aria-label="إغلاق"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  <div class="sheet-body">
+    <button class="btn primary block" type="button" id="btnInstallNow" hidden>تثبيت الآن</button>
+    <p class="note" id="installState"></p>
+    <h3>على الآيفون والآيباد (Safari)</h3>
+    <ol class="steps">
+      <li><svg viewBox="0 0 120 80" class="step-art" aria-hidden="true"><rect x="38" y="4" width="44" height="72" rx="8" class="ph"/><rect x="42" y="62" width="36" height="10" rx="3" class="bar"/><path d="M60 70v-6m-3 2.5 3-3 3 3" class="hl"/><rect x="55" y="64" width="10" height="7" rx="1.5" class="hl-o"/></svg><span>افتح الموقع في <b>Safari</b> ثم اضغط زر <b>المشاركة</b> (مربع وسهم للأعلى) أسفل الشاشة.</span></li>
+      <li><svg viewBox="0 0 120 80" class="step-art" aria-hidden="true"><rect x="38" y="4" width="44" height="72" rx="8" class="ph"/><rect x="42" y="30" width="36" height="40" rx="4" class="bar"/><rect x="45" y="44" width="30" height="8" rx="2" class="hl-f"/><path d="M48 48h3m-1.5-1.5v3" class="ink"/></svg><span>مرّر القائمة واختر <b>«إضافة إلى الشاشة الرئيسية»</b>.</span></li>
+      <li><svg viewBox="0 0 120 80" class="step-art" aria-hidden="true"><rect x="38" y="4" width="44" height="72" rx="8" class="ph"/><rect x="46" y="14" width="12" height="12" rx="3" class="hl-f"/><rect x="62" y="14" width="12" height="12" rx="3" class="bar"/><rect x="46" y="30" width="12" height="12" rx="3" class="bar"/></svg><span>اضغط <b>«إضافة»</b>، وستظهر أيقونة «مسبحتي» وتفتح كتطبيق مستقل.</span></li>
+    </ol>
+    <h3>على أندرويد (Chrome)</h3>
+    <ol class="steps">
+      <li><svg viewBox="0 0 120 80" class="step-art" aria-hidden="true"><rect x="38" y="4" width="44" height="72" rx="8" class="ph"/><rect x="42" y="9" width="36" height="8" rx="2" class="bar"/><circle cx="73" cy="13" r="1" class="ink-f"/><circle cx="73" cy="10.5" r="1" class="ink-f"/><circle cx="73" cy="15.5" r="1" class="ink-f"/><circle cx="73" cy="13" r="5" class="hl-o"/></svg><span>اضغط زر <b>«تثبيت الآن»</b> أعلاه إن ظهر، أو افتح قائمة المتصفح <b>⋮</b>.</span></li>
+      <li><svg viewBox="0 0 120 80" class="step-art" aria-hidden="true"><rect x="38" y="4" width="44" height="72" rx="8" class="ph"/><rect x="50" y="12" width="28" height="40" rx="3" class="bar"/><rect x="52" y="30" width="24" height="7" rx="2" class="hl-f"/></svg><span>اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.</span></li>
+      <li><svg viewBox="0 0 120 80" class="step-art" aria-hidden="true"><rect x="38" y="4" width="44" height="72" rx="8" class="ph"/><rect x="46" y="14" width="12" height="12" rx="3" class="hl-f"/><rect x="62" y="14" width="12" height="12" rx="3" class="bar"/></svg><span>أكّد التثبيت، وسيعمل التسبيح دون إنترنت.</span></li>
+    </ol>
+    <p class="note">لخلفية الشاشة الحية التفاعلية استخدم تطبيق أندرويد الأصلي. ولودجت الشاشة الرئيسية التفاعلي على الآيفون استخدم تطبيق iOS.</p>
+  </div>
+</dialog>
+
+<!-- الخصوصية -->
+<dialog class="sheet tall" id="dlgPrivacy" aria-labelledby="hPrivacy">
+  <div class="sheet-head"><h2 id="hPrivacy">سياسة الخصوصية</h2><button class="x" type="button" data-close aria-label="إغلاق"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  <div class="sheet-body prose">
+    <p><b>باختصار: بياناتك على جهازك فقط.</b> لا تسجيل دخول، ولا حسابات، ولا إعلانات، ولا أدوات تحليل أو تتبع، ولا ملفات تعريف ارتباط.</p>
+    <h3>ما الذي يُحفظ؟</h3>
+    <p>العدادات والأذكار المخصصة والإحصاءات والإعدادات وصورة الخلفية تُحفظ محليًا في متصفحك أو تطبيقك فقط، ولا تُرسل إلى أي خادم.</p>
+    <h3>الاتصالات الخارجية</h3>
+    <p>الاتصال الخارجي الوحيد اختياري: جلب مواقيت الصلاة من خدمة <b>Aladhan</b> (api.aladhan.com) عبر HTTPS. يُرسل فيه: إحداثيات المدينة أو موقعك مقرّبة إلى ثلاث خانات عشرية، وطريقة الحساب، والشهر. لا تُرسل عداداتك ولا أي معرّف شخصي. يمكنك إيقافه تمامًا باختيار «حساب فلكي على الجهاز فقط».</p>
+    <h3>الأذونات</h3>
+    <p>الموقع والإشعارات لا تُطلب إلا عند ضغطك على الزر المعني، ويمكن رفضها دون أن يتأثر التسبيح.</p>
+    <h3>النسخ الاحتياطي</h3>
+    <p>ملف النسخة الاحتياطية يُنشأ على جهازك ويحمل بصمة SHA-256 للتحقق من سلامته عند الاستعادة. لا يحتوي على صورة الخلفية.</p>
+    <h3>حذف البيانات</h3>
+    <p>من الإعدادات ← «حذف جميع بياناتي» تُمحى كل البيانات المحلية فورًا.</p>
+  </div>
+</dialog>
+
+<!-- تأكيد -->
+<dialog class="confirm" id="dlgConfirm" aria-labelledby="cfTitle" aria-describedby="cfText">
+  <h2 id="cfTitle"></h2><p id="cfText"></p>
+  <div class="cf-actions"><button class="btn" type="button" id="cfNo">إلغاء</button><button class="btn primary" type="button" id="cfYes">تأكيد</button></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js" defer></script>
+</body>
+</html>
