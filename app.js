@@ -2176,7 +2176,7 @@ const MBeads = (() => {
   }
   function renderNotifSettings() {
     const n = S.notify;
-    $('notifOn').checked = n.enabled;
+    $('notifOn').checked = n.enabled; $('notifQuick').checked = n.enabled;
     $('notifNote').textContent = notifNote();
     const box = $('notifPrayers'); clear(box);
     MData.PRAYERS.forEach(p => {
@@ -2214,7 +2214,8 @@ const MBeads = (() => {
     S.notify.enabled = true; notifChanged(); toast('فُعّلت التنبيهات');
   }
   function wireNotif() {
-    $('notifOn').addEventListener('change', e => enableNotifications(e.target.checked));
+    $('notifOn').addEventListener('change', e => enableNotifications(e.target.checked).then(() => { $('notifQuick').checked = S.notify.enabled; }));
+    $('notifQuick').addEventListener('change', e => { $('notifOn').checked = e.target.checked; enableNotifications(e.target.checked).then(() => { $('notifQuick').checked = $('notifOn').checked = S.notify.enabled; if (S.notify.enabled) $('notifGroup').open = true; }); });
     const tm = (el, obj) => el.addEventListener('change', () => { if (/^([01]\d|2[0-3]):[0-5]\d$/.test(el.value)) { obj.time = el.value; notifChanged(); } });
     $('remMorning').addEventListener('change', e => { S.notify.morning.on = e.target.checked; notifChanged(); });
     $('remEvening').addEventListener('change', e => { S.notify.evening.on = e.target.checked; notifChanged(); });
