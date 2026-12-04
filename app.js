@@ -498,7 +498,7 @@ const MStore = (() => {
       ds.beads = pick(s.beads, [33, 99], ds.beads);
       ds.material = Object.prototype.hasOwnProperty.call(MData.MATERIALS, s.material) ? s.material : ds.material;
       ds.beadColor = s.beadColor === '' ? '' : hex(s.beadColor, ds.beadColor);
-      ds.beadSize = num(s.beadSize, 0.75, 1.25, 1);
+      ds.beadSize = num(s.beadSize, 0.75, 2, 1);
       ds.threadColor = hex(s.threadColor, ds.threadColor);
       ds.tasselColor = hex(s.tasselColor, ds.tasselColor);
       ds.metal = pick(s.metal, ['gold', 'silver'], ds.metal);
@@ -913,7 +913,11 @@ const MBeads = (() => {
       const availH = Math.max(120, bottom - top), availW = this.W - 28;
       const gapU = 1.75, sepU = 0.5, endU = 0.6;
       const E = N + seps * sepU + gapU + 2 * endU;
-      let d = (N === 33 ? 34 : 16) * cfg.beadSize;
+      // الحجم: ما دون ١ يصغّر المسبحة داخل الشاشة، وما فوقه يقرّبها (تكبير حقيقي مع كاميرا تتبع موضع التسبيح)
+      const bs = cfg.beadSize || 1;
+      this.z = Math.max(1, bs);
+      let d = (N === 33 ? 34 : 16);
+      let fitScale = Math.min(1, bs);
       let sc, head, tasselLen, shapeH, total, width;
       for (let it = 0; it < 6; it++) {
         sc = d * E / path.len;
@@ -926,6 +930,8 @@ const MBeads = (() => {
         if (f >= 0.999) break;
         d *= f * 0.995;
       }
+      if (bs < 1) { /* التصغير نسبةً للحجم الملائم للشاشة */ }
+      if (bs < 1) { d *= bs; sc = d * E / path.len; head = N === 33 ? d * 1.05 : Math.max(d * 1.5, 20 * bs); tasselLen = head * 3.4; shapeH = sc * 2 * B; total = shapeH + d * 0.5 + head * 2.75 + tasselLen; }
       this.d = d; this.head = head; this.tasselLen = tasselLen; this.sc = sc; this.path = path;
       this.G = gapU * d; this.endS = endU * d;
       this.ox = this.W / 2;
@@ -940,9 +946,19 @@ const MBeads = (() => {
         if (N === 99 && (i === 32 || i === 65)) { this.el.push({ type: 'sep', len: d * sepU, cum, o: this.G, v: 0, t: this.G }); cum += d * sepU; }
       }
       this.totalS = path.len * sc;
+      this.vc = { x: this.W / 2, y: (top + bottom) / 2 };
+      this.px = this.dpr * this.z;
+      this.cam = this.camTarget(); this.camV = { x: 0, y: 0 };
+    }
+    /* الكاميرا: عند التكبير تتجه نحو الفجوة التي يُسبَّح عندها */
+    camTarget() {
+      if (!this.vc || this.z <= 1) return this.vc ? { x: this.vc.x, y: this.vc.y } : { x: 0, y: 0 };
+      const gp = this.gapPoint(); if (!gp) return { x: this.vc.x, y: this.vc.y };
+      const t = Math.min(1, (this.z - 1) / 0.5);
+      return { x: this.vc.x + (gp.x - this.vc.x) * t * 0.85, y: this.vc.y + (gp.y - this.vc.y) * t * 0.85 };
     }
     buildSprites() {
-      const cfg = this.cfg, dpr = this.dpr;
+      const cfg = this.cfg, dpr = this.px;
       const bg = hexToLin(cfg.bgColor || '#20302a');
       const r = this.d * dpr / 2 * 0.985;
       const variants = cfg.material === 'crystal' ? 6 : 10;
@@ -977,7 +993,7 @@ const MBeads = (() => {
       this.el.forEach((e, i) => { e.t = i < ki ? 0 : this.G; });
       if (k > 0) { const sepAfter = this.el[ki]; if (sepAfter && sepAfter.type === 'sep') sepAfter.t = 0; }
     }
-    snap() { this.targetsFor(this.kOf(this.count)); this.el.forEach(e => { e.o = e.t; e.v = 0; }); }
+    snap() { this.targetsFor(this.kOf(this.count)); this.el.forEach(e => { e.o = e.t; e.v = 0; }); if (this.vc) { this.cam = this.camTarget(); this.camV = { x: 0, y: 0 }; } }
     setCount(count, how) {
       const prev = this.count; this.count = count;
       if (!this.cfg || !this.el.length) return;
@@ -1014,6 +1030,14 @@ const MBeads = (() => {
       const ta = -30 * ts.a - 3.2 * ts.v;
       ts.v += ta * dt; ts.a += ts.v * dt;
       if (Math.abs(ts.a) > 0.002 || Math.abs(ts.v) > 0.002) active = true; else { ts.a = 0; ts.v = 0; }
+      if (this.z > 1 && this.cam) {
+        const tg = this.camTarget(), cv = this.camV;
+        if (this.reduced()) { this.cam = tg; } else {
+          cv.x += (-40 * (this.cam.x - tg.x) - 12 * cv.x) * dt; cv.y += (-40 * (this.cam.y - tg.y) - 12 * cv.y) * dt;
+          this.cam.x += cv.x * dt; this.cam.y += cv.y * dt;
+          if (Math.hypot(this.cam.x - tg.x, this.cam.y - tg.y) > 0.3 || Math.hypot(cv.x, cv.y) > 0.3) active = true;
+        }
+      }
       if (this.drag) active = true;
       this.frame();
       if (active && this.visible) this.raf = requestAnimationFrame(this.loop);
@@ -1033,10 +1057,25 @@ const MBeads = (() => {
     /* ---------- الرسم ---------- */
     frame() {
       if (!this.cfg || !this.el.length) return;
-      const g = this.g, dpr = this.dpr, cfg = this.cfg;
+      const g = this.g;
       g.setTransform(1, 0, 0, 1, 0, 0);
       g.clearRect(0, 0, this.c.width, this.c.height);
-      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.save();
+      if (this.z > 1) {
+        // عند التكبير: لا تُرسم الحبات فوق العداد أو الشريط السفلي
+        const t = this.reserve.top * this.dpr, b = (this.H - this.reserve.bottom) * this.dpr;
+        g.beginPath(); g.rect(0, t, this.c.width, Math.max(0, b - t)); g.clip();
+      }
+      this.frameInner();
+      g.restore();
+    }
+    frameInner() {
+      if (!this.cfg || !this.el.length) return;
+      const g = this.g, dpr = this.px, cfg = this.cfg;
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.clearRect(0, 0, this.c.width, this.c.height);
+      { const sd = this.dpr, z = this.z, c = this.cam || this.vc;
+        g.setTransform(sd * z, 0, 0, sd * z, sd * (this.vc.x - z * c.x), sd * (this.vc.y - z * c.y)); }
       const pos = this.el.map((e, i) => pathAt(this.path, this.posOf(i), this.sc, this.ox, this.oy));
       const d = this.d, sx = d * 0.12, sy = d * 0.24;
       const hd = this.head, jx = this.ox, jy = this.oy;
@@ -1115,7 +1154,7 @@ const MBeads = (() => {
     }
     /* الشرابة تُرسم مرة واحدة في لوحة مخبأة، وتتمايل بتحويل إمالة رخيص بدل إعادة رسم الخيوط */
     drawTassel(g, x, y, shadowOnly) {
-      const hd = this.head, len = this.tasselLen, dpr = this.dpr;
+      const hd = this.head, len = this.tasselLen, dpr = this.px;
       const key = [hd, len, dpr, this.cfg.tasselColor, this.d].join('|');
       if (this._tKey !== key) {
         this._tKey = key;
@@ -1227,7 +1266,7 @@ const MBeads = (() => {
       dr.moved = Math.max(dr.moved, Math.hypot(dx, dy));
       const proj = dx * dr.dir[0] + dy * dr.dir[1];
       const eff = Math.max(proj, dy * 0.95);
-      const step = Math.max(this.G, 26);
+      const step = Math.max(this.G * this.z, 26);
       let p = (eff - dr.consumed) / step;
       const now = performance.now();
       if (p >= 1 && now - this.lastCommit > 70) {
@@ -1801,7 +1840,8 @@ const MBeads = (() => {
     document.querySelectorAll('#segTheme [role=radio]').forEach(b => b.addEventListener('click', () => { st().theme = b.dataset.v; settingsChanged(true); }));
     $('beadColor').addEventListener('change', e => { if (MStore.HEX.test(e.target.value)) { st().beadColor = e.target.value.toLowerCase(); settingsChanged(true); } });
     $('beadColorReset').addEventListener('click', () => { st().beadColor = ''; settingsChanged(true); });
-    $('beadSize').addEventListener('change', e => { const v = Math.min(1.25, Math.max(0.75, +e.target.value || 1)); st().beadSize = v; settingsChanged(true); });
+    { let t = 0; const upd = e => { clearTimeout(t); t = setTimeout(() => { const v = Math.min(2, Math.max(0.75, +e.target.value || 1)); if (v !== st().beadSize) { st().beadSize = v; settingsChanged(true); } }, 120); };
+      $('beadSize').addEventListener('input', upd); $('beadSize').addEventListener('change', upd); }
     $('threadColor').addEventListener('change', e => { if (MStore.HEX.test(e.target.value)) { st().threadColor = e.target.value.toLowerCase(); settingsChanged(true); } });
     $('tasselColor').addEventListener('change', e => { if (MStore.HEX.test(e.target.value)) { st().tasselColor = e.target.value.toLowerCase(); settingsChanged(true); } });
     $('selMetal').addEventListener('change', e => { st().metal = e.target.value === 'silver' ? 'silver' : 'gold'; settingsChanged(true); });
